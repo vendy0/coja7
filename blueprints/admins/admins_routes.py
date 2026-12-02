@@ -761,6 +761,7 @@ def team_invite():
 
     try:
         redirect_url = url_for("admins.set_password", _external=True)
+        print(f"DEBUG redirect_url = {redirect_url}", flush=True)
         admins_service.invite_admin(email, first_name, last_name, role, redirect_to=redirect_url)
         flash(f"Invitation envoyée à {email}.", "success")
     except Exception as e:

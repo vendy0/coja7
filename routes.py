@@ -9,8 +9,10 @@ from blueprints.emissions import bp_emissions
 from blueprints.medias import bp_medias
 from blueprints.admins import bp_admins
 from rich_text_filter import rich_text
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
 # Enregistrement du Blueprint
 app.register_blueprint(bp_communications)
