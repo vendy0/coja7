@@ -8,6 +8,7 @@ from blueprints.communications import bp_communications
 from blueprints.emissions import bp_emissions
 from blueprints.medias import bp_medias
 from blueprints.admins import bp_admins
+from rich_text_filter import rich_text
 
 app = Flask(__name__)
 
@@ -52,6 +53,8 @@ def date_fr(value):
     except (ValueError, AttributeError):
         return value
     return f"{dt.day} {MOIS_FR[dt.month - 1]} {dt.year}"
+
+app.add_template_filter(rich_text, "rich_text")
 
 @app.route("/")
 def index():

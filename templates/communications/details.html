@@ -47,7 +47,7 @@
             Votre navigateur ne supporte pas la balise vidéo.
           </video>
         {% else %}
-          <img class="hero_media_image" src="{{ note.hero_media_url }}" alt="{{ 'note.hero_media_description' if note.hero_media_description else 'Illustration du communiqué' }}">
+          <img class="hero_media_image" src="{{ note.hero_media_url }}" alt="{{ note.hero_media_description or 'Illustration du communiqué' }}">
         {% endif %}
       </div>
       {% endif %}
@@ -64,12 +64,8 @@
 
       <div class="department-tag">{{ note.department or "" }}</div>
 
-      <div class="body-text">
-        {% for paragraphe in (note.content or "").split('\n\n') %}
-        <p>{{ paragraphe }}</p>
-        {% endfor %}
-      </div>
-
+      <div class="body-text">{{ note.content | rich_text }}</div>
+      
       <div class="signature-block">
         <div>{{ note.author or "" }}</div>
         <div class="role">{{ note.department or "" }}</div>

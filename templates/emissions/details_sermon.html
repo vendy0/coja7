@@ -62,11 +62,7 @@
       </div>
       {% endif %}
 
-      <div class="body-text">
-        {% for paragraphe in (sermon.content or "").split('\n\n') %}
-        <p>{{ paragraphe }}</p>
-        {% endfor %}
-      </div>
+      <div class="body-text">{{ sermon.content | rich_text }}</div>
 
       {% if sermon.audio_url %}
       <a href="{{ sermon.audio_url }}" class="audio-download" target="_blank">
