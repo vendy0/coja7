@@ -54,5 +54,6 @@ Thumbs.db
 # Jupyter
 .ipynb_checkpoints/
 
-run*
+run.txt
+run.py
 .prettierignore
