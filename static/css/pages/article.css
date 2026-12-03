@@ -1,0 +1,269 @@
+/* COJA7 — pages/article.css : détail d'un communiqué et d'un sermon (avec rich-text.css). */
+
+/* ---------------------------------------------------------------------
+   LECTEUR DE DOCUMENT — partagé par details.html et details_sermon.html
+   (unifié : les deux pages utilisaient les mêmes classes avec de
+   légères variantes ; gardées identiques ici pour éviter tout conflit
+   une fois dans un seul fichier)
+   --------------------------------------------------------------------- */
+
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	background: rgba(248, 249, 250, 0.95);
+	backdrop-filter: blur(8px);
+	border-bottom: 1px solid var(--hairline);
+}
+
+.topbar .back-btn {
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: var(--paper-dim);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	border: 1px solid var(--hairline);
+	transition: background 0.2s;
+}
+
+.topbar .back-btn:active {
+	background: var(--hairline);
+}
+
+.topbar .back-btn svg {
+	width: 18px;
+	height: 18px;
+	stroke: var(--navy);
+}
+
+.topbar .top-title {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+}
+
+.topbar .share-btn {
+	width: 36px;
+	height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--navy);
+}
+
+.topbar .share-btn svg {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	stroke-width: 2;
+	fill: none;
+}
+
+.document-scroll {
+	flex: 1;
+	overflow-y: auto;
+	position: relative;
+}
+
+.watermark {
+	position: absolute;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 280px;
+	opacity: 0.055;
+	pointer-events: none;
+	z-index: 0;
+	filter: grayscale(100%);
+}
+
+.watermark.media {
+	top: 110%;
+}
+
+.watermark.no-media {
+	top: 60%;
+}
+
+.article-content {
+	padding: 24px 20px 40px;
+	position: relative;
+	z-index: 1;
+}
+
+.meta-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 16px;
+	border-bottom: 2px solid var(--gold);
+	padding-bottom: 12px;
+}
+
+.meta-header .ref {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--red);
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+
+.meta-header .date {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--ink-soft);
+}
+
+.article-title {
+	font-family: var(--font-serif);
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--navy);
+	margin: 0 0 12px;
+}
+
+.body-text {
+	font-size: 14.5px;
+	line-height: 1.65;
+	color: var(--ink);
+	text-align: justify;
+}
+
+.body-text p {
+	margin: 0 0 16px;
+}
+
+.body-text strong {
+	color: var(--navy);
+	font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   DÉTAIL D'UNE NOTE — details.html (FEDCHAS/MIPAH)
+   --------------------------------------------------------------------- */
+
+.department-tag {
+	display: inline-block;
+	background: var(--navy-soft);
+	color: var(--paper);
+	font-family: var(--font-mono);
+	font-size: 9px;
+	letter-spacing: 0.05em;
+	padding: 4px 10px;
+	border-radius: 4px;
+	text-transform: uppercase;
+	margin-bottom: 24px;
+}
+
+.signature-block {
+	margin-top: 40px;
+	text-align: right;
+	font-family: var(--font-serif);
+	font-size: 15px;
+	color: var(--navy);
+}
+
+.signature-block .role {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--ink-soft);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-top: 4px;
+}
+
+.pdf-download {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 40px;
+	padding: 14px;
+	background: var(--navy);
+	color: var(--gold);
+	border-radius: 6px;
+	text-decoration: none;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	box-shadow: 0 4px 12px rgba(10, 28, 64, 0.2);
+	transition: background 0.2s;
+}
+
+.pdf-download:active {
+	background: var(--navy-soft);
+}
+
+.pdf-download svg {
+	width: 16px;
+	height: 16px;
+	stroke: currentColor;
+	stroke-width: 2;
+	fill: none;
+}
+
+/* ---------------------------------------------------------------------
+   DÉTAIL D'UN SERMON — details_sermon.html
+   --------------------------------------------------------------------- */
+
+.speaker-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--paper-dim);
+	color: var(--navy);
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	padding: 6px 12px;
+	border-radius: 20px;
+	border: 1px solid var(--hairline);
+	margin-bottom: 24px;
+}
+
+.speaker-tag svg {
+	width: 14px;
+	height: 14px;
+	stroke: var(--gold);
+}
+
+/* ---------------------------------------------------------------------
+   IMAGES SUR GRAND ÉCRAN — pages de lecture, accueil, galeries
+   --------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+	.article-content {
+		max-width: 760px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.article-content .hero-media {
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	/* Les visages sont plutôt dans le haut de la photo */
+.article-content .hero_media_image {
+		object-position: center 30%;
+	}
+
+	/* Une vidéo s'affiche en entier (barres noires si besoin) */
+.article-content .hero_media_video {
+		object-fit: contain;
+	}
+}

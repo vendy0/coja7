@@ -1,0 +1,303 @@
+/* COJA7 — pages/listes.css : index Communications et Émissions, liste des notes, des sermons et des rubriques. */
+
+/* ---------------------------------------------------------------------
+   LISTE DE NOTES ET SCEAU
+   --------------------------------------------------------------------- */
+
+/* Liste de notes (FEDCHAS et pages similaires) */
+.note-row {
+	display: block;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--hairline);
+	text-decoration: none;
+	color: inherit;
+}
+
+.note-row:last-child {
+	border-bottom: none;
+}
+
+.note-row.latest {
+	background: var(--paper-dim);
+}
+
+.note-row .top-line,
+.rubrique-row .top-line {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	margin-bottom: 6px;
+}
+
+.note-row .ref {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--red);
+	letter-spacing: 0.05em;
+}
+
+.note-row .date,
+.rubrique-row .date {
+	font-family: var(--font-mono);
+	font-size: 9.5px;
+	color: var(--ink-soft);
+}
+
+.note-row h4,
+.rubrique-row h4 {
+	font-family: var(--font-serif);
+	font-size: 15.5px;
+	font-weight: 600;
+	line-height: 1.32;
+	margin: 0 0 5px;
+	color: var(--ink);
+}
+
+.note-row .dept {
+	font-family: var(--font-mono);
+	font-size: 9.5px;
+	color: var(--ink-soft);
+	letter-spacing: 0.02em;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.note-row .dept .pdf {
+	border: 1px solid var(--navy);
+	color: var(--navy);
+	padding: 2px 6px;
+	border-radius: 3px;
+	letter-spacing: 0.05em;
+	font-size: 9px;
+}
+
+/* Filigrane du sceau, utilisé en haut de plusieurs pages de liste */
+.seal-strip {
+	position: relative;
+	height: 64px;
+	margin: 6px 0 0;
+	overflow: hidden;
+}
+
+.seal-strip img {
+	position: absolute;
+	right: -18px;
+	top: -40px;
+	width: 130px;
+	height: 130px;
+	opacity: 0.07;
+	filter: grayscale(1) contrast(1.4);
+}
+
+/* ---------------------------------------------------------------------
+   CARTES DE RUBRIQUES — communications.html + emissions.html
+   (landing des deux sections : grille de "cartes d'entités")
+   --------------------------------------------------------------------- */
+
+.card-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	padding: 16px 20px 20px;
+}
+
+.entity-card {
+	width: calc(50% - 6px);
+	border: 1px solid var(--hairline);
+	border-radius: 4px;
+	text-decoration: none;
+	color: inherit;
+	overflow: hidden;
+	background: var(--paper-dim);
+	position: relative;
+	transform: scale(0.95);
+}
+
+.entity-card:active {
+	transform: scale(0.99);
+}
+
+.entity-card .spine {
+	height: 9px;
+}
+
+.entity-card .info {
+	padding: 16px 14px 16px;
+}
+
+.entity-card h3 {
+	font-family: var(--font-serif);
+	font-size: 17px;
+	font-weight: 600;
+	color: var(--navy);
+	margin: 0 0 6px;
+}
+
+.entity-card .count {
+	font-family: var(--font-mono);
+	font-size: 9px;
+	letter-spacing: 0.04em;
+	color: var(--ink-soft);
+}
+
+.entity-card .seal-watermark {
+	position: absolute;
+	right: -26px;
+	top: -26px;
+	width: 100px;
+	height: 100px;
+	opacity: 0.09;
+	filter: grayscale(1) contrast(1.4);
+}
+
+@media (max-width: 340px) {
+	.entity-card {
+		width: 100%;
+	}
+}
+
+@media (min-width: 640px) {
+	.entity-card {
+		width: calc(33.333% - 8px);
+	}
+}
+
+@media (min-width: 1000px) {
+	.entity-card {
+		width: calc(25% - 9px);
+	}
+}
+
+/* ---------------------------------------------------------------------
+   LISTE DES ÉPISODES — sermons.html
+   --------------------------------------------------------------------- */
+
+.rubrique-row {
+	display: block;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--hairline);
+	text-decoration: none;
+	color: inherit;
+	transition: background 0.2s;
+}
+
+.rubrique-row:last-child {
+	border-bottom: none;
+}
+
+.rubrique-row:active {
+	background: var(--paper-dim);
+}
+
+.rubrique-row .ep {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	color: var(--blue);
+	letter-spacing: 0.05em;
+	font-weight: 500;
+}
+
+.rubrique-row p {
+	font-family: var(--font-sans);
+	font-size: 12.5px;
+	color: var(--ink-soft);
+	line-height: 1.5;
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   RUBRIQUES VIDÉO — rubrics.html
+   --------------------------------------------------------------------- */
+
+.video-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	padding: 10px 20px 24px;
+}
+
+.video-card {
+	width: 100%;
+	background: var(--paper-dim);
+	border: 1px solid var(--hairline);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 4px 12px rgba(10, 28, 64, 0.03);
+	transition:
+		transform 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+.video-card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 16px rgba(10, 28, 64, 0.08);
+}
+
+@media (min-width: 640px) {
+	.video-card {
+		width: calc(50% - 10px);
+	}
+}
+
+@media (min-width: 1000px) {
+	.video-card {
+		width: calc(33.333% - 13.33px);
+	}
+}
+
+.video-wrapper {
+	position: relative;
+	width: 100%;
+	padding-bottom: 56.25%;
+	background: #000;
+}
+
+.video-wrapper iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	border: none;
+}
+
+.video-info {
+	padding: 14px 16px;
+}
+
+.video-info .category-tag {
+	font-family: var(--font-mono);
+	font-size: 9px;
+	letter-spacing: 0.08em;
+	color: var(--blue);
+	text-transform: uppercase;
+	font-weight: 500;
+	margin-bottom: 6px;
+	display: inline-block;
+}
+
+.video-info h3 {
+	font-family: var(--font-serif);
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--navy);
+	margin: 0 0 10px;
+	line-height: 1.25;
+}
+
+.video-info .speaker {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-sans);
+	font-size: 11.5px;
+	color: var(--ink-soft);
+}
+
+.video-info .speaker svg {
+	width: 14px;
+	height: 14px;
+	stroke: var(--ink-soft);
+	flex-shrink: 0;
+}

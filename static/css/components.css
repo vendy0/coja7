@@ -1,0 +1,198 @@
+/* COJA7 — css/components.css : éléments partagés par plusieurs pages (titres, bouton « charger plus », bandeau média, bouton de téléchargement, étiquette de statut). */
+
+/* ---------------------------------------------------------------------
+   COMPOSANTS PARTAGÉS
+   --------------------------------------------------------------------- */
+
+.eyebrow {
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.page-intro {
+	padding: 22px 20px 8px;
+}
+
+.page-intro h1 {
+	font-family: var(--font-serif);
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--navy);
+	margin: 0 0 5px;
+}
+
+.page-intro p {
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	letter-spacing: 0.03em;
+	line-height: 1.5;
+	color: var(--ink-soft);
+	margin: 0;
+}
+
+.section-label {
+	padding: 20px 20px 4px;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.section-label .title {
+	font-family: var(--font-serif);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	color: var(--navy);
+}
+
+.load-more {
+	display: block;
+	margin: 22px 20px 26px;
+	padding: 13px 0;
+	text-align: center;
+	border: 1.5px solid var(--blue);
+	border-radius: 6px;
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--blue);
+	text-decoration: none;
+	transition: all 0.2s ease;
+	cursor: pointer;
+}
+
+.load-more:active {
+	background: var(--blue);
+	color: var(--paper);
+}
+
+.load-more.is-loading {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.copyright-notice {
+	padding: 12px 14px;
+	border: 1px solid var(--hairline);
+	border-radius: 4px;
+	background: var(--paper-dim);
+	display: flex;
+	gap: 9px;
+	align-items: flex-start;
+}
+
+.copyright-notice svg {
+	width: 14px;
+	height: 14px;
+	flex-shrink: 0;
+	margin-top: 1px;
+	stroke: var(--ink-soft);
+}
+
+.copyright-notice p {
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 9.5px;
+	line-height: 1.55;
+	color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------------
+   BANDEAU MÉDIA — accueil et pages de lecture
+   --------------------------------------------------------------------- */
+
+/* Conteneur principal qui réserve l'espace */
+.hero-media {
+	width: 100%;
+	height: 220px; /* Hauteur fixe réservée */
+	border-radius: 8px;
+	overflow: hidden; /* Masque le débordement des médias */
+	background-color: #f0f0f0; /* Squelette/Placeholder pendant le chargement */
+	margin-bottom: 20px;
+}
+
+/* Remplissage exact du conteneur parent */
+.hero_media_video,
+.hero_media_image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover; /* Remplit tout l'espace sans déformer l'image/vidéo */
+	display: block;
+}
+
+.hero_media_video {
+	background: #000;
+}
+
+/* ---------------------------------------------------------------------
+   BOUTON DE TÉLÉCHARGEMENT — sermons et événements
+   --------------------------------------------------------------------- */
+
+.audio-download {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 40px;
+	padding: 14px;
+	background: var(--paper);
+	color: var(--navy);
+	border: 1.5px solid var(--navy);
+	border-radius: 6px;
+	text-decoration: none;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	transition: background 0.2s;
+}
+
+.audio-download:active {
+	background: var(--paper-dim);
+}
+
+.audio-download svg {
+	width: 16px;
+	height: 16px;
+	stroke: currentColor;
+	stroke-width: 2;
+	fill: none;
+}
+
+/* ---------------------------------------------------------------------
+   ÉTIQUETTE DE STATUT — calendrier et événements
+   --------------------------------------------------------------------- */
+
+.status-tag {
+	flex-shrink: 0;
+	font-family: var(--font-mono);
+	font-size: 8.5px;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	padding: 2px 6px;
+	white-space: nowrap;
+	border-radius: 3px;
+}
+
+.status-tag.status-upcoming {
+	background: rgba(0, 114, 206, 0.1);
+	color: var(--blue);
+}
+
+.status-tag.status-completed {
+	background: rgba(75, 85, 99, 0.1);
+	color: var(--ink-soft);
+}
+
+.status-tag.status-cancelled {
+	background: rgba(211, 18, 69, 0.1);
+	color: var(--red);
+}

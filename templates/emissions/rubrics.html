@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/listes.css') }}">{% endblock %}
 
 {% block extra_head %}
 {% for rubric in rubrics %}

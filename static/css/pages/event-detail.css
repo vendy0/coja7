@@ -1,0 +1,101 @@
+/* COJA7 — pages/event-detail.css : détail d'un événement (calendar_event.html). */
+
+/* ---------------------------------------------------------------------
+   DÉTAIL D'UN ÉVÉNEMENT — calendar_event.html
+   --------------------------------------------------------------------- */
+
+.back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin: 16px 20px 0;
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ink-soft);
+	text-decoration: none;
+}
+
+.back-link:hover {
+	color: var(--navy);
+}
+
+.event-detail-hero {
+	margin: 16px 20px 0;
+	overflow: hidden;
+}
+
+.event-detail-hero img {
+	width: 100%;
+	display: block;
+}
+
+.event-detail-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 18px 20px 12px;
+}
+
+.event-detail-header h1 {
+	font-family: var(--font-serif);
+	font-size: 22px;
+	font-weight: 700;
+	color: var(--navy);
+	margin: 0;
+	line-height: 1.25;
+}
+
+.event-detail-meta {
+	padding: 0 20px 16px;
+	border-bottom: 1px solid var(--hairline);
+}
+
+.event-detail-meta .meta-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--font-sans);
+	font-size: 12.5px;
+	color: var(--ink-soft);
+	padding: 5px 0;
+}
+
+.event-detail-meta .meta-row svg {
+	width: 14px;
+	height: 14px;
+	stroke: var(--blue);
+	flex-shrink: 0;
+}
+
+.event-detail-description {
+	padding: 16px 20px 32px;
+	font-family: var(--font-sans);
+	font-size: 13.5px;
+	line-height: 1.65;
+	color: var(--ink);
+}
+
+.event-detail-description p {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------------
+   IMAGES SUR GRAND ÉCRAN — pages de lecture, accueil, galeries
+   --------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+	.event-detail {
+		max-width: 760px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.event-detail-hero img {
+		max-height: 70vh;
+		object-fit: cover;
+		object-position: center 30%;
+	}
+}

@@ -1,0 +1,183 @@
+/* COJA7 — pages/lightbox.css : visionneuse plein écran des galeries (gallery.js). */
+
+/* ---------------------------------------------------------------------
+   TOUCHER ET TRANSITIONS — visionneuse
+   --------------------------------------------------------------------- */
+
+.lightbox-close,
+.lightbox-download {
+	transition:
+		transform 0.15s ease,
+		color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.lightbox-close {
+	-webkit-tap-highlight-color: transparent;
+	position: absolute;
+	top: 16px;
+	right: 20px;
+	font-size: 32px;
+	color: var(--paper);
+	cursor: pointer;
+	line-height: 1;
+	z-index: 101;
+}
+
+.lightbox-close:active {
+	transform: scale(1.15);
+	color: var(--gold);
+}
+
+/* ---------------------------------------------------------------------
+   BOUTON DE TÉLÉCHARGEMENT — visionneuse
+   --------------------------------------------------------------------- */
+
+/* Bouton de téléchargement (Image spécifique) dans la Lightbox */
+.lightbox-download {
+	position: absolute;
+	top: 16px;
+	right: 60px; /* Positionné juste à côté de l'icône "fermer" */
+	color: var(--paper);
+	z-index: 101;
+	padding: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		transform 0.15s ease,
+		color 0.15s ease;
+}
+
+.lightbox-download:active {
+	transform: scale(1.15);
+	color: var(--gold);
+}
+
+.lightbox-download svg {
+	width: 24px;
+	height: 24px;
+}
+
+/* ---------------------------------------------------------------------
+   VISIONNEUSE PLEIN ÉCRAN (lightbox)
+   --------------------------------------------------------------------- */
+
+/* Lightbox / Visionneuse plein écran */
+.lightbox {
+	position: fixed;
+	inset: 0;
+	background: rgba(10, 28, 64, 0.92);
+	backdrop-filter: blur(8px);
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.25s ease;
+	padding: 20px;
+}
+
+.lightbox.active {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.lightbox-content {
+	position: relative;
+	max-width: 100%;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.lightbox-content img,
+.lightbox-content video {
+	max-width: 100%;
+	max-height: 80vh;
+	border-radius: 6px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+	object-fit: contain;
+}
+
+.lightbox-caption {
+	margin-top: 10px;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--paper);
+	text-align: center;
+}
+
+/* Boutons de navigation dans la Lightbox */
+.lightbox-nav {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	background: rgba(10, 28, 64, 0.6);
+	border: 1px solid rgba(255, 199, 44, 0.4);
+	color: var(--paper);
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	z-index: 102;
+	backdrop-filter: blur(4px);
+	transition:
+		background 0.2s,
+		transform 0.2s;
+}
+
+.lightbox-nav:active {
+	background: var(--gold);
+	color: var(--navy);
+}
+
+.lightbox-nav.prev {
+	left: 16px;
+}
+
+.lightbox-nav.next {
+	right: 16px;
+}
+
+.lightbox-nav svg {
+	width: 22px;
+	height: 22px;
+}
+
+@media (max-width: 480px) {
+	.lightbox-nav {
+		width: 36px;
+		height: 36px;
+	}
+
+	.lightbox-nav.prev {
+		left: 8px;
+	}
+
+	.lightbox-nav.next {
+		right: 8px;
+	}
+}
+
+/* Spinner de chargement */
+.lightbox-loader {
+	width: 38px;
+	height: 38px;
+	border: 3.5px solid rgba(255, 255, 255, 0.2);
+	border-top-color: var(--gold);
+	border-radius: 50%;
+	animation: lightbox-spin 0.8s linear infinite;
+	margin: 40px auto;
+}
+
+@keyframes lightbox-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

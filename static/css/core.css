@@ -1,0 +1,231 @@
+/* =====================================================================
+   COJA7 — css/core.css
+   Variables, reset, en-tête et navigation. Chargé sur TOUTES les pages,
+   avec les trois autres fichiers de base, dans cet ordre :
+     core.css        variables, reset, en-tête, navigation
+     components.css  éléments partagés (titres, boutons, bandeau média...)
+     skeletons.css   écran de transition et squelettes de chargement
+     widgets.css     bouton de contact flottant et barre de recherche
+   Puis, selon la page (dossier css/pages/) :
+     home.css            accueil
+     listes.css          index Communications / Émissions, notes, sermons, rubriques
+     article.css         détail d'un communiqué ou d'un sermon
+     rich-text.css       texte écrit avec l'éditeur (en plus de article.css)
+     gallery-grid.css    page Médias (grille de galeries)
+     gallery-detail.css  détail d'une galerie
+     lightbox.css        visionneuse plein écran (en plus de gallery-detail.css)
+     calendar.css        calendrier
+     event-detail.css    détail d'un événement
+     about.css           À propos
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   VARIABLES & RESET
+   --------------------------------------------------------------------- */
+
+:root {
+	--navy: #0a1c40;
+	--navy-soft: #143475;
+	--blue: #0072ce;
+	--red: #d31245;
+	--gold: #ffc72c;
+	--green: #2b8246;
+	--paper: #f8f9fa;
+	--paper-dim: #f0f4f8;
+	--ink: #111827;
+	--ink-soft: #4b5563;
+	--hairline: rgba(10, 28, 64, 0.12);
+
+	--font-serif: "Source Serif 4", serif;
+	--font-sans: "IBM Plex Sans", sans-serif;
+	--font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+a,
+button {
+	transition:
+		transform 0.15s ease,
+		color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+a,
+button {
+	-webkit-tap-highlight-color: var(--hairline);
+}
+
+a:active,
+button:active {
+	transform: scale(0.95);
+}
+
+body {
+	background: var(--paper);
+	font-family: var(--font-sans);
+	color: var(--ink);
+
+	/* 100dvh plutôt que 100vh : s'adapte aux barres d'adresse mobiles */
+	height: 100dvh;
+
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------
+   COQUILLE COMMUNE — header, badge, nav, main
+   --------------------------------------------------------------------- */
+
+header {
+	background: var(--navy);
+	padding: 12px 20px 13px;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	gap: 13px;
+	position: relative;
+	border-bottom: 3px solid var(--gold);
+	border-bottom-left-radius: 5px;
+	border-bottom-right-radius: 5px;
+	z-index: 10;
+}
+
+/* Bug d'empilement résolu : z-index:0 ici (jamais -1), et position:relative +
+   z-index:1 sur .badge / .wordmark / .back pour rester au-dessus du filigrane. */
+header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("../img/background_image.png") center / cover no-repeat;
+	opacity: 0.25;
+	z-index: 0;
+}
+
+header .badge {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--paper);
+	flex-shrink: 0;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2.5px solid var(--gold);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+	position: relative;
+	z-index: 1;
+}
+
+header .badge img {
+	width: 122%;
+	height: 122%;
+	object-fit: cover;
+}
+
+header .wordmark {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.1;
+	position: relative;
+	z-index: 1;
+}
+
+header .wordmark .name {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	font-size: 30px;
+	letter-spacing: 0.02em;
+	color: var(--paper);
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+header .wordmark .name .name_coja {
+	color: var(--paper);
+}
+
+header .wordmark .name .name_seven {
+	color: var(--gold);
+}
+
+header .back {
+	margin-left: auto;
+	position: relative;
+	z-index: 1;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(246, 244, 238, 0.7);
+}
+
+header .back.about {
+	font-weight: 700;
+}
+
+main {
+	flex: 1;
+	overflow-y: auto;
+}
+
+nav {
+	flex-shrink: 0;
+	background: var(--paper);
+	display: flex;
+	border-top: 2px solid var(--hairline);
+}
+
+nav a {
+	position: relative;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	padding: 13px 4px 12px;
+	text-decoration: none;
+	color: var(--ink-soft);
+	border-right: 1px solid var(--hairline);
+	font-family: var(--font-mono);
+	font-size: 9.5px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	transition: all 0.2s;
+}
+
+nav a svg {
+	width: 19px;
+	height: 19px;
+	stroke: currentColor;
+}
+
+nav a:last-child {
+	border-right: none;
+}
+
+nav a.active {
+	background: var(--navy);
+	color: var(--gold);
+	font-weight: 500;
+}
+
+nav a.active::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	background: var(--gold);
+}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/gallery-detail.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/pages/lightbox.css') }}">{% endblock %}
 
 {% block device_body %}
 <div class="scroll-area">

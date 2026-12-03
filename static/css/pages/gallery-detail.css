@@ -1,0 +1,225 @@
+/* COJA7 — pages/gallery-detail.css : détail d'une galerie (mosaïque). La visionneuse est dans lightbox.css. */
+
+/* ---------------------------------------------------------------------
+   TOUCHER ET TRANSITIONS — tuiles
+   --------------------------------------------------------------------- */
+
+.tile {
+	transition:
+		transform 0.15s ease,
+		color 0.15s ease,
+		background-color 0.15s ease;
+}
+
+.tile {
+	-webkit-tap-highlight-color: var(--hairline);
+}
+
+.tile:active {
+	transform: scale(0.95);
+}
+
+/* ---------------------------------------------------------------------
+   BOUTON DE TÉLÉCHARGEMENT — galerie entière
+   --------------------------------------------------------------------- */
+
+/* Bouton de téléchargement (Galerie entière) dans la topbar */
+.gallery-topbar .download-all {
+	margin-left: auto; /* Pousse le bouton complètement à droite */
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: rgba(10, 28, 64, 0.65);
+	backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	border: 1px solid rgba(255, 199, 44, 0.3);
+	cursor: pointer;
+	transition:
+		background 0.2s,
+		color 0.2s;
+	color: var(--paper);
+}
+
+.gallery-topbar .download-all:active {
+	background: var(--gold);
+	color: var(--navy);
+}
+
+.gallery-topbar .download-all svg {
+	width: 16px;
+	height: 16px;
+}
+
+@media (max-width: 340px) {
+	.gallery-topbar .titles h1 {
+		font-size: 13px; /* Pour éviter que le titre ne chevauche le nouveau bouton */
+	}
+}
+
+/* ---------------------------------------------------------------------
+   DÉTAIL D'UNE GALERIE — galerie-details.html
+   (pas de header/nav du site : barre flottante propre à cette vue,
+   renommée .gallery-topbar pour ne pas entrer en conflit avec le
+   .topbar du lecteur de document — section 4)
+   --------------------------------------------------------------------- */
+
+.scroll-area {
+	height: 100%;
+	overflow-y: auto;
+}
+
+.gallery-topbar {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px;
+	background: linear-gradient(
+		180deg,
+		rgba(10, 28, 64, 0.85) 0%,
+		rgba(10, 28, 64, 0) 100%
+	);
+}
+
+.gallery-topbar .back {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: rgba(10, 28, 64, 0.65);
+	backdrop-filter: blur(4px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	border: 1px solid rgba(255, 199, 44, 0.3);
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.gallery-topbar .back:active {
+	background: var(--gold);
+}
+
+.gallery-topbar .back svg {
+	width: 16px;
+	height: 16px;
+	stroke: var(--paper);
+}
+
+.gallery-topbar .titles {
+	line-height: 1.15;
+}
+
+.gallery-topbar .titles .eyebrow {
+	font-family: var(--font-mono);
+	font-size: 8.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(248, 249, 250, 0.85);
+}
+
+.gallery-topbar .titles h1 {
+	font-family: var(--font-serif);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--paper);
+	margin: 2px 0 0;
+	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.masonry {
+	column-count: 2;
+	column-gap: 8px;
+	padding: 4px 10px 20px;
+}
+
+@media (max-width: 340px) {
+	.masonry {
+		column-count: 1;
+	}
+}
+
+@media (min-width: 640px) {
+	.masonry {
+		column-count: 3;
+	}
+}
+
+@media (min-width: 1000px) {
+	.masonry {
+		column-count: 4;
+	}
+}
+
+.tile {
+	break-inside: avoid;
+	margin-bottom: 8px;
+	position: relative;
+	border-radius: 6px;
+	overflow: hidden;
+	background: var(--paper-dim);
+	border: 1px solid var(--hairline);
+	box-shadow: 0 4px 6px -1px rgba(10, 28, 64, 0.1);
+	cursor: pointer;
+}
+
+/* L'image prend toute la largeur et conserve sa hauteur naturelle */
+.tile img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+.tile .play-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 36px;
+	height: 36px;
+	border-radius: 50%;
+	background: rgba(10, 28, 64, 0.65);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid var(--gold);
+	backdrop-filter: blur(2px);
+}
+
+.tile .play-center svg {
+	width: 12px;
+	height: 12px;
+	fill: var(--paper);
+}
+
+.tile .credit {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 14px 8px 6px;
+	background: linear-gradient(
+		180deg,
+		rgba(10, 28, 64, 0) 0%,
+		rgba(10, 28, 64, 0.85) 100%
+	);
+	font-family: var(--font-mono);
+	font-size: 8px;
+	letter-spacing: 0.03em;
+	color: rgba(248, 249, 250, 0.9);
+}
+
+.end-note {
+	text-align: center;
+	padding: 8px 30px 26px;
+	font-family: var(--font-mono);
+	font-size: 9px;
+	line-height: 1.6;
+	color: var(--ink-soft);
+}

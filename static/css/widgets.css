@@ -1,0 +1,254 @@
+/* COJA7 — css/widgets.css : bouton de contact flottant avec sa fenêtre, et barre de recherche (support-widget.js, search.js). */
+
+/* ---------------------------------------------------------------------
+   BOUTON DE CONTACT FLOTTANT + MODALE — support-widget.js
+   --------------------------------------------------------------------- */
+
+.fab-button {
+	position: fixed;
+	right: 16px;
+	bottom: 82px;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--navy);
+	color: var(--gold);
+	border: none;
+	box-shadow: 0 4px 12px rgba(10, 28, 64, 0.3);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 60;
+	cursor: pointer;
+}
+
+.fab-button svg {
+	width: 24px;
+	height: 24px;
+}
+
+.fab-button:active {
+	transform: scale(0.94);
+}
+
+.support-modal {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	background: rgba(10, 28, 64, 0.55);
+	backdrop-filter: blur(4px);
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.support-modal.active {
+	display: flex;
+}
+
+.support-modal-content {
+	background: var(--paper);
+	border-radius: 10px;
+	border-top: 3px solid var(--gold);
+	padding: 22px 20px 18px;
+	width: 100%;
+	max-width: 360px;
+}
+
+.support-modal-content h4 {
+	font-family: var(--font-serif);
+	font-size: 1.1rem;
+	color: var(--navy);
+	margin: 0 0 6px;
+}
+
+.support-modal-content p {
+	font-family: var(--font-sans);
+	font-size: 0.85rem;
+	color: var(--ink-soft);
+	margin: 0 0 16px;
+}
+
+.textarea-wrapper {
+	position: relative;
+}
+
+.support-modal-content textarea,
+.support-modal-content input[type="text"] {
+	width: 100%;
+	padding: 11px;
+	border: 1.5px solid var(--hairline);
+	border-radius: 8px;
+	resize: none;
+	font-family: inherit;
+	font-size: 0.9rem;
+	margin-bottom: 10px;
+}
+
+.support-modal-content textarea {
+	margin-bottom: 4px;
+}
+
+.support-modal-content textarea:focus,
+.support-modal-content input[type="text"]:focus {
+	outline: none;
+	border-color: var(--blue);
+}
+
+#char-counter {
+	text-align: right;
+	font-family: var(--font-mono);
+	font-size: 0.7rem;
+	color: var(--ink-soft);
+	margin-bottom: 14px;
+}
+
+#char-counter.limit-reached {
+	color: var(--red);
+	font-weight: 600;
+}
+
+.support-feedback {
+	font-family: var(--font-sans);
+	font-size: 0.82rem;
+	padding: 8px 10px;
+	border-radius: 6px;
+	margin-bottom: 12px;
+}
+
+.support-feedback.success {
+	background: rgba(43, 130, 70, 0.1);
+	color: var(--green);
+}
+
+.support-feedback.error {
+	background: rgba(211, 18, 69, 0.1);
+	color: var(--red);
+}
+
+.modal-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.btn-cancel,
+.btn-send {
+	flex: 1;
+	padding: 11px;
+	border-radius: 8px;
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	border: none;
+	cursor: pointer;
+}
+
+.btn-cancel {
+	background: var(--paper-dim);
+	color: var(--ink-soft);
+}
+
+.btn-send {
+	background: var(--navy);
+	color: var(--paper);
+}
+
+.btn-send:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+/* ---------------------------------------------------------------------
+   BARRE DE RECHERCHE — search.js (sermons, galeries, rubriques)
+   --------------------------------------------------------------------- */
+
+.search-bar-wrap {
+	position: relative;
+	margin: 0 20px 16px;
+}
+
+.search-bar-input {
+	width: 100%;
+	padding: 11px 14px;
+	border: 1.5px solid var(--hairline);
+	border-radius: 8px;
+	font-family: var(--font-sans);
+	font-size: 13.5px;
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.search-bar-input:focus {
+	outline: none;
+	border-color: var(--blue);
+}
+
+.search-bar-input::-webkit-search-cancel-button {
+	cursor: pointer;
+}
+
+.search-suggestions {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	right: 0;
+	z-index: 30;
+	margin-top: 4px;
+	background: var(--paper);
+	border: 1px solid var(--hairline);
+	border-radius: 8px;
+	box-shadow: 0 8px 20px rgba(10, 28, 64, 0.12);
+	max-height: 260px;
+	overflow-y: auto;
+}
+
+.search-suggestion {
+	display: block;
+	padding: 10px 14px;
+	text-decoration: none;
+	color: inherit;
+	border-bottom: 1px solid var(--hairline);
+}
+
+.search-suggestion:last-child {
+	border-bottom: none;
+}
+
+.search-suggestion:active {
+	background: var(--paper-dim);
+}
+
+.search-suggestion-title {
+	display: block;
+	font-family: var(--font-serif);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--navy);
+}
+
+.search-suggestion-meta {
+	display: block;
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	color: var(--ink-soft);
+	margin-top: 2px;
+}
+
+.search-suggestion-empty {
+	padding: 10px 14px;
+	font-size: 12.5px;
+	color: var(--ink-soft);
+	font-style: italic;
+}
+
+.search-no-results {
+	padding: 30px 20px;
+	text-align: center;
+	font-family: var(--font-sans);
+	font-size: 13px;
+	color: var(--ink-soft);
+	width: 100%;
+}

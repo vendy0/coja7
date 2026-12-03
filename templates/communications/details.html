@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/article.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/pages/rich-text.css') }}">{% endblock %}
 
 {% block extra_head %}
 <script type="application/ld+json">
