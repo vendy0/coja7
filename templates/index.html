@@ -38,14 +38,14 @@
         {% endif %}
         <a class="frame" href="{{ url_for('calendar') }}"></a>
         <h1>{{ item.title }}</h1>
-        <p>{{ item.description }}</p>
+        <p>{{ item.description | rich_text }}</p>
         <br>
         <p>{{ item.time_label or (item.start_date | date_fr) }}{% if item.location %} — {{ item.location }}{% endif %}</p>
   
   {% elif hero.type == 'rubric' %}
     <div class="eyebrow"><span class="dot"></span>Rubrique · {{ item.category or "" }}</div>
     <h1>{{ item.title }}</h1>
-    <p>{{ item.description }}</p>
+    <p>{{ item.description | rich_text }}</p>
     <a href="{{ url_for('emissions.rubrics') }}" style="font-size: 13px; margin-top:2em">Regarder la rubrique &#8594</a>
     <p style="text-align:end; margin-top: 10px"><strong>{{ item.speaker or "" }}</strong></p>
   
@@ -65,7 +65,7 @@
         {% endif %}
     <a class="frame" href="{{ url_for('communications.federation_detail', note_id=item.id, federation=item.department) }}"></a>
     <h1>{{ item.title }}</h1>
-    <p>{{ item.content }}</p>
+    <p>{{ item.content | rich_text }}</p>
     <br>
     <p style="text-align: end;">{{ item.author or "" }}</p>
   {% endif %}

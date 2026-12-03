@@ -11,7 +11,23 @@
 21. Communications de COJA7
 22. Mettre un genre de justify sur les paragraphes à la une, sermons, publications...
 
-Admin 37. Mettre un indicateur d'état lorsque l'internet coupe par exemple pour le drag & drop. Un truc comme pour changer de rôle dans team. Un petit opacity en moins ou jsp quoi. Si ça échoue ça revient à son order d'origine 38. Mettre l'Ajax sur ajouter dans feature 36. Mettre à jour le README 38. Afficher les details des features dans la pages feature 39. Mettre un email personnalisé pour les invitations 40. Modifier nom ou prénom dans team 41. Passer team en Ajax (avec indicateur d'état) 42. Styliser la séléction de rôle (input pour changer de rôle) dans team 43. Gérer le mdp oublié dans le style d'InterPam 44. Journal d'audit 45. Les infos des admins 46. Gérer la source d'un sermon 47. Les rôles servent à quelque chose 48. Afficher les détails des evenements et tout dans la page d'ajout de à la une au lieu de juste l'id 49. Diviser le style
+### Admin
+
+37. Mettre un indicateur d'état lorsque l'internet coupe par exemple pour le drag & drop. Un truc comme pour changer de rôle dans team. Un petit opacity en moins ou jsp quoi. Si ça échoue ça revient à son order d'origine
+38. Mettre l'Ajax sur ajouter dans feature 36. Mettre à jour le README
+39. Afficher les details des features dans la pages feature
+40. Mettre un email personnalisé pour les invitations
+41. Modifier nom ou prénom dans team
+42. Passer team en Ajax (avec indicateur d'état)
+43. Styliser la séléction de rôle (input pour changer de rôle) dans team
+44. Gérer le mdp oublié dans le style d'InterPam
+45. Journal d'audit
+46. Les infos des admins
+47. Gérer la source d'un sermon
+48. Les rôles servent à quelque chose
+49. Afficher les détails des evenements et tout dans la page d'ajout de à la une au lieu de juste l'id
+50. Diviser le style
+51. Un style personnalisé pour les invitations emails et les reset password
 
 Le style anti IA
 
